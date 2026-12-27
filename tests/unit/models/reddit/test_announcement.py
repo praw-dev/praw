@@ -131,10 +131,6 @@ class TestAnnouncementHelper(UnitTest):
     def _ann(self, reddit, ident):
         return Announcement(reddit, id=ident)
 
-    def test_call_passes_generator_kwargs(self, reddit):
-        gen = reddit.announcements(limit=5)
-        assert gen.limit == 5
-
     @pytest.mark.parametrize(
         ("kwargs", "expected_request_limit"),
         [
@@ -149,6 +145,10 @@ class TestAnnouncementHelper(UnitTest):
     def test_call_caps_request_limit_at_100(self, reddit, kwargs, expected_request_limit):
         gen = reddit.announcements(**kwargs)
         assert gen.params["limit"] == expected_request_limit
+
+    def test_call_passes_generator_kwargs(self, reddit):
+        gen = reddit.announcements(limit=5)
+        assert gen.limit == 5
 
     def test_call_returns_listing_generator(self, reddit):
         gen = reddit.announcements()
