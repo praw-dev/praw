@@ -46,7 +46,12 @@ class AnnouncementHelper(PRAWBase):
         # higher than 100. ListingGenerator sets this to 1024 if `limit` is None. So we
         # need to specify a different request limit that is different from the provided
         # limit to avoid an error when `limit` is None or greater than 100.
-        generator_kwargs.setdefault("request_limit", generator_kwargs.get("limit", 100))
+        max_request_limit = 100
+        limit = generator_kwargs.get("limit", max_request_limit)
+        generator_kwargs.setdefault(
+            "request_limit",
+            max_request_limit if limit is None or limit > max_request_limit else limit,
+        )
         return ListingGenerator(self._reddit, API_PATH["announcements"], **generator_kwargs)
 
     def hide(self, announcements: list[models.Announcement]) -> None:
