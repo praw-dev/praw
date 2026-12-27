@@ -8,6 +8,13 @@ praw follows `semantic versioning <https://semver.org/>`_.
  Unreleased
 ************
 
+**Fixed**
+
+- Cap the per-request limit for :meth:`.AnnouncementHelper.__call__` at 100, the maximum
+  the announcements endpoint accepts. Previously ``limit=None`` requested 1024 items and
+  a ``limit`` above 100 was passed through unchanged, so both could be rejected by
+  Reddit instead of paging through the results.
+
 ********************
  8.0.3 (2026/08/12)
 ********************
