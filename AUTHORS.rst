@@ -93,4 +93,5 @@
 - Joe Kerhin `@jkerhin <https://github.com/jkerhin>`_
 - Aaron Becker `@aaronjbecker <https://github.com/aaronjbecker>`_
 - Volker `@volker-fr <https://github.com/volker-fr>`_
+- Ray Tian `@Jelly-RayTian <https://github.com/Jelly-RayTian>`_
 - Add "Name <email (optional)> and github profile link" above this line.
