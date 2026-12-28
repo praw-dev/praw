@@ -8,6 +8,12 @@ praw follows `semantic versioning <https://semver.org/>`_.
  Unreleased
 ************
 
+**Fixed**
+
+- :func:`.permissions_string` passes already-prefixed (``+``/``-``) moderator
+  permissions through unchanged, as documented, instead of prefixing them again (e.g.
+  ``++mail`` and ``+-posts``).
+
 ********************
  8.0.3 (2026/08/12)
 ********************
