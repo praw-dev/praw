@@ -82,6 +82,10 @@ def permissions_string(*, known_permissions: set[str], permissions: list[str] | 
     """
     if permissions is None:
         to_set = ["+all"]
+    elif permissions and all(x[:1] in {"+", "-"} for x in permissions):
+        # Already-prefixed permissions are passed through as documented,
+        # rather than being prefixed again below.
+        to_set = list(permissions)
     else:
         to_set = ["-all"]
         omitted = sorted(known_permissions - set(permissions))
