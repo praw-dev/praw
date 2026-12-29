@@ -13,7 +13,7 @@ from __future__ import annotations
 from typing import cast
 
 
-class PRAWException(Exception):  # ruff:ignore[error-suffix-on-exception-name]
+class PRAWException(Exception):  # ruff:ignore[exception-class-without-error-suffix]
     """The base PRAW Exception that all other exception classes extend."""
 
 
