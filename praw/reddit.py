@@ -429,7 +429,7 @@ class Reddit:
             try:
                 asyncio.get_running_loop()
                 in_async = True
-            except Exception:  # ruff:ignore[blind-except, try-except-pass]
+            except Exception:  # ruff:ignore[catch-exception-or-base-exception, try-except-pass]
                 pass  # Quietly fail if any exception occurs during the check
             if in_async:
                 logger.warning(
